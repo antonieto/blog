@@ -19,7 +19,7 @@ const { Content, headings } = await render(blog);
 ---
 
 <Layout title={blog.data.title}>
-	<BlogEntry headings={headings} client:load>
+	<BlogEntry headings={headings} draft={blog.data.draft} client:load>
 		<Content />
 	</BlogEntry>
 </Layout>

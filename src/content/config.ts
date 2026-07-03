@@ -4,6 +4,7 @@ export const BlogSchema = z.object({
 	title: z.string(),
 	date: z.string(),
 	summary: z.string(),
+	draft: z.boolean().default(false),
 });
 
 const blogCollection = defineCollection({

@@ -2,7 +2,7 @@ import {useState, type FC, type ReactNode} from "react";
 import Prose from "./Prose";
 import Toc, {type ContentEntry} from "./Toc";
 
-const BlogEntry: FC<{children: ReactNode, headings: ContentEntry[]}> = ({children, headings}) => {
+const BlogEntry: FC<{children: ReactNode, headings: ContentEntry[], draft?: boolean}> = ({children, headings, draft}) => {
 	const [percentage, setPercentage] = useState(0);
 	const [clickedHeading, setClickedHeading] = useState<number | null>(null);
 	const handleHeadingClick = (heading: ContentEntry) => {
@@ -26,6 +26,12 @@ const BlogEntry: FC<{children: ReactNode, headings: ContentEntry[]}> = ({childre
 	};
 
 	return (
+		<>
+		{draft && (
+			<div className="w-full bg-yellow text-bg text-sm font-bold text-center py-1 px-4">
+				DRAFT — not published
+			</div>
+		)}
 		<div
 			onWheel={() => {
 				setClickedHeading(null);
@@ -58,8 +64,7 @@ const BlogEntry: FC<{children: ReactNode, headings: ContentEntry[]}> = ({childre
 				</div>
 			</article>
 		</div>
-
-
+		</>
 	);
 };
 

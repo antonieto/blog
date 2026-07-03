@@ -1,6 +1,6 @@
 import {getCollection} from "astro:content";
 
-const blogs = await getCollection('blog');
+const blogs = await getCollection('blog', ({ data }) => import.meta.env.DEV || !data.draft);
 
 const SideBar = () => {
 

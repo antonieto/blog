@@ -6,7 +6,7 @@ import Prose from "../components/Prose";
 import { getCollection } from "astro:content";
 import { getEntry } from "astro:content";
 import { render } from "astro:content";
-const blogs = await getCollection("blog");
+const blogs = await getCollection("blog", ({ data }) => import.meta.env.DEV || !data.draft);
 
 const intro = await getEntry("simple", "intro");
 const { Content: Intro } = await render(intro);
@@ -19,9 +19,9 @@ const { Content: Intro } = await render(intro);
 		</Prose>
 		<div class="flex flex-col gap-4 my-4">
 			{
-				blogs.map(({ slug, data: { title, date, summary } }) => (
+				blogs.map(({ slug, data: { title, date, summary, draft } }) => (
 					<a href={`/blogs/${slug}`}>
-						<BlogCard title={title} date={date} summary={summary} />
+						<BlogCard title={title} date={date} summary={summary} draft={draft} />
 					</a>
 				))
 			}
