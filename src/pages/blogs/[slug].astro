@@ -7,7 +7,7 @@ import Layout from "../../layouts/Layout.astro";
 import BlogEntry from "../../components/BlogEntry.tsx";
 
 export const getStaticPaths = (async () => {
-	const allBlogs = await getCollection("blog");
+	const allBlogs = await getCollection("blog", ({ data }) => import.meta.env.DEV || !data.draft);
 	return allBlogs.map((blog) => ({ params: { slug: blog.slug } }));
 }) satisfies GetStaticPaths;
 
