@@ -1,0 +1,5 @@
+{
+  "redirects": [
+    { "source": "/beerwalk", "destination": "/beerwalk/", "permanent": false }
+  ]
+}
