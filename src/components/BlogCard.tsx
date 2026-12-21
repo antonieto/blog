@@ -1,28 +1,31 @@
 import type {z} from "astro:content"
 import {BlogSchema} from '../content/config';
+import {formatDate} from '../util/date';
 import type {FC} from "react";
 
 type Blog = z.infer<typeof BlogSchema>;
 
-interface Props extends Blog {}
+interface Props extends Blog {
+	href: string;
+}
 
-const BlogCard: FC<Props> = ({
-	title,
-	date,
-	summary,
-	draft,
-}) => {
+const BlogCard: FC<Props> = ({title, date, summary, draft, href}) => {
 	return (
-		<div className="bg-surface hover:bg-surface-hover p-4 rounded-md hover:shadow-md hover:cursor-pointer">
+		<a
+			href={href}
+			className="group block space-y-1.5 rounded-md border border-border bg-surface p-5 hover:border-blue"
+		>
 			<div className="flex items-center gap-2">
-				<h3 className="text-red font-bold text-lg">{title}</h3>
+				<h3 className="text-xl font-bold text-fg group-hover:text-blue group-hover:underline group-hover:underline-offset-4">{title}</h3>
 				{draft && (
-					<span className="text-xs font-bold bg-yellow text-bg px-1.5 py-0.5 rounded">DRAFT</span>
+					<span className="rounded bg-yellow px-1.5 py-0.5 text-xs font-bold text-bg">DRAFT</span>
 				)}
 			</div>
-			<span className="text-sm text-fg-muted">{date}</span>
-			<p>{summary}</p>
-		</div>
+			<time dateTime={date} className="block font-mono text-sm tabular-nums text-fg-muted">
+				{formatDate(date)}
+			</time>
+			<p className="text-base text-fg/85">{summary}</p>
+		</a>
 	)
 };
 

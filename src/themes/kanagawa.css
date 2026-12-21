@@ -21,11 +21,11 @@
 
   /* Semantic mappings */
   --color-bg:           var(--base00);
-  --color-surface:      var(--base01);
-  --color-surface-hover:var(--base02);
-  --color-border:       var(--base03);
+  --color-surface:      #2A2A37; /* sumiInk4: lighter than bg */
+  --color-surface-hover:#2A2A37; /* hover uses border, not fill */
+  --color-border:       #363646;
   --color-fg:           var(--base05);
-  --color-fg-muted:     var(--base03);
+  --color-fg-muted:     #9A9AAE; /* legible muted text; base03 kept for borders only */
   --color-scrollbar:    var(--base04);
   --color-red:          var(--base08);
   --color-orange:       var(--base09);

@@ -5,18 +5,35 @@ import "../themes/kanagawa.css";
 
 interface Props {
 	title: string;
+	description?: string;
 }
 
-const { title } = Astro.props;
+const { title, description = "Antonio Chaires — Production Engineer at Meta in New York City. Writing about software, infrastructure, and things learned building projects." } = Astro.props;
+const pathname = Astro.url.pathname;
+const compact = pathname.startsWith("/blogs") || pathname.startsWith("/me");
+const year = new Date().getFullYear();
 ---
 
 <!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="description" content="Astro description" />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="description" content={description} />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="alternate" type="application/rss+xml" title="Antonio's Blog" href="/rss.xml" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content={Astro.url} />
+		<meta property="og:image" content={new URL("/og.png", Astro.site)} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=IBM+Plex+Sans:wght@400;600;700&display=swap"
+			rel="stylesheet"
+		/>
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
 
@@ -30,30 +47,41 @@ const { title } = Astro.props;
 		  gtag('config', 'G-3FSY2RMPVC');
 		</script>
 	</head>
-	<body class="bg-bg">
-		<SideBar client:load />
-		<div
-			class="flex w-screen flex-col justify-center items-center max-h-screen pb-10 p-8 "
-		>
-			<Header />
-			<slot />
+	<body class="bg-bg font-sans text-fg">
+		<div class="mx-auto flex min-h-dvh w-full max-w-[90rem] flex-col p-4 sm:p-6 md:p-8">
+			<div class="grid flex-1 gap-8 lg:grid-cols-[16rem_minmax(0,1fr)]">
+				<SideBar />
+				<div class="min-w-0 md:max-w-[42rem] lg:max-w-none">
+					<Header pathname={pathname} compact={compact} />
+					<slot />
+				</div>
+			</div>
+			<footer class="mt-auto border-t border-border pt-6 font-mono text-sm text-fg-muted">
+				<p class="font-bold text-fg">José Antonio Chaires Monroy</p>
+				<p>Production Engineer @ Meta · New York City, NY · antonioch.mon [at] gmail.com</p>
+				<nav aria-label="Footer" class="mt-2 flex flex-wrap gap-x-4">
+					<a class="inline-block py-2 underline-offset-4 hover:text-blue hover:underline" href="/">Posts</a>
+					<a class="inline-block py-2 underline-offset-4 hover:text-blue hover:underline" href="/me">Me</a>
+					<a class="inline-block py-2 underline-offset-4 hover:text-blue hover:underline" href="/rss.xml">RSS</a>
+					<a class="inline-block py-2 underline-offset-4 hover:text-blue hover:underline" href="https://github.com/antonieto" target="_blank" rel="noreferrer">GitHub ↗</a>
+					<a class="inline-block py-2 underline-offset-4 hover:text-blue hover:underline" href="https://www.linkedin.com/in/antonioch-mon/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+				</nav>
+				<p class="mt-2">© {year} Antonio Chaires</p>
+			</footer>
 		</div>
 	</body>
 </html>
 <style is:global>
 	html {
-		font-family: monospace;
+		font-size: 100%;
+		font-family: "IBM Plex Sans", system-ui, sans-serif;
 		color: var(--color-fg);
 	}
 	code {
-		font-family:
-			Menlo,
-			Monaco,
-			Lucida Console,
-			Liberation Mono,
-			DejaVu Sans Mono,
-			Bitstream Vera Sans Mono,
-			Courier New,
-			monospace;
+		font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+	}
+	:focus-visible {
+		outline: 2px solid var(--color-blue);
+		outline-offset: 2px;
 	}
 </style>

@@ -1,6 +1,6 @@
 ---
 title: "A blog built with Astro"
-date: "05-10-24"
+date: "2024-10-05"
 summary: "Amidst a huge variety of tools to build web pages, I decided to use Astro to build this blog."
 draft: false
 ---
