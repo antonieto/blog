@@ -9,6 +9,7 @@ const SideBar = () => {
 			<p className="mt-1 text-sm text-fg-muted">Production Engineer @ Meta</p>
 			<p className="text-sm text-fg-muted">New York City, NY</p>
 			<p className="mt-1 text-sm text-fg-muted">antonioch.mon [at] gmail.com</p>
+			<p className="mt-1 text-sm"><a className="text-fg underline-offset-4 hover:text-blue hover:underline" href="/resume.pdf">Resume ↗</a></p>
 			<div className="my-4 border-b border-border" />
 			<ul className="flex flex-col gap-3">
 				{blogs.map(b => (

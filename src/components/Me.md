@@ -1,7 +1,7 @@
 # Who am I?
 Tough question, here's my try.
 
-My full name is José Antonio Chaires Monroy. I am a Computer Science undergraduate from [Tec de Monterrey](https://www.tec.mx). I currently live and work in New York City, as a **Production Engineer** at Meta.
+My full name is José Antonio Chaires Monroy. I am a Computer Science undergraduate from [Tec de Monterrey](https://www.tec.mx). I currently live and work in New York City, as a **Production Engineer** at Meta. You can download my [resume (PDF)](/resume.pdf).
 
 ## Mi amigo del mar
 
