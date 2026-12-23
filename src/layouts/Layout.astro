@@ -91,10 +91,13 @@ const year = new Date().getFullYear();
 		position: relative;
 		display: block;
 		width: fit-content;
-		max-width: 100%;
+		max-width: min(560px, 100%);
+		margin-inline: auto;
 	}
 	.prose a.linked-image img {
 		display: block;
+		width: 100%;
+		height: auto;
 		margin: 0;
 		transition: filter 150ms ease, box-shadow 150ms ease;
 	}

@@ -18,4 +18,10 @@ Take all I am about to say as just a brain dump of what i've been thinking about
 
 [![An extremely dense and saturated AI-generated German Christmas market poster, packed with Santa, angels, food stalls, prices, and glittering decorations](/baroque.jpeg)](https://x.com/ULTRASLUT/status/2126723337674203473)
 
+I will come back to this later.
+
+## Why do we hate AI-generated stuff?
+I'm speaking for everyone here, although, it is no secret that AI generated "art" is gaining significant popularity and becoming more widely accepted on social media. The reality is that, Gen Z, for example, still generally rejects AI content. The term **"AI slop"** was popularized by [Simon Willson](https://simonwillison.net/2024/May/8/slop/) and quickly became one of the most recognizable terms of internet slang of the 2020s. It has, by definition, a _very_ negative connotation.
+
+> Not every piece of AI generated content is slop, for what it's worth.
 
