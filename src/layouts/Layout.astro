@@ -84,4 +84,60 @@ const year = new Date().getFullYear();
 		outline: 2px solid var(--color-blue);
 		outline-offset: 2px;
 	}
+
+	/* Images that link off-site get a destination badge on hover/focus,
+	   e.g. "x.com \2197", so it is clear the click leaves the blog. */
+	.prose a.linked-image {
+		position: relative;
+		display: block;
+		width: fit-content;
+		max-width: 100%;
+	}
+	.prose a.linked-image img {
+		display: block;
+		margin: 0;
+		transition: filter 150ms ease, box-shadow 150ms ease;
+	}
+	.prose a.linked-image::after {
+		content: attr(data-external-host) " \2197";
+		position: absolute;
+		top: 0.75rem;
+		right: 0.75rem;
+		padding: 0.3rem 0.6rem;
+		border: 1px solid var(--color-border);
+		border-radius: 999px;
+		background: color-mix(in srgb, var(--color-bg) 88%, transparent);
+		color: var(--color-fg);
+		font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+		font-size: 0.75rem;
+		font-weight: 600;
+		line-height: 1;
+		pointer-events: none;
+		opacity: 0;
+		transform: translateY(-4px);
+		transition: opacity 150ms ease, transform 150ms ease;
+	}
+	.prose a.linked-image:hover img,
+	.prose a.linked-image:focus-visible img {
+		filter: brightness(1.06);
+		box-shadow: 0 0 0 2px var(--color-blue);
+	}
+	.prose a.linked-image:hover::after,
+	.prose a.linked-image:focus-visible::after {
+		opacity: 1;
+		transform: translateY(0);
+	}
+	/* Touch devices have no hover, so keep the badge visible there. */
+	@media (hover: none) {
+		.prose a.linked-image::after {
+			opacity: 0.92;
+			transform: none;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.prose a.linked-image img,
+		.prose a.linked-image::after {
+			transition: none;
+		}
+	}
 </style>
